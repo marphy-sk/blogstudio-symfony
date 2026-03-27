@@ -1,0 +1,31 @@
+{
+    "name": "marphy/blogstudio-bundle",
+    "description": "Symfony bundle for integrating BlogStudio blog management",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "symfony/http-client": "^7.2",
+        "symfony/cache": "^7.2",
+        "symfony/dependency-injection": "^7.2",
+        "symfony/config": "^7.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "symfony/twig-bundle": "^7.2"
+    },
+    "suggest": {
+        "symfony/twig-bundle": "Required for Twig functions (blogstudio_articles, blogstudio_tracker, etc.)"
+    },
+    "autoload": {
+        "psr-4": {
+            "Marphy\\BlogStudioBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Marphy\\BlogStudioBundle\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "stable"
+}

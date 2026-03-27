@@ -1,0 +1,32 @@
+services:
+    blogstudio.client:
+        class: Marphy\BlogStudioBundle\Client\BlogStudioClient
+        arguments:
+            $httpClient: '@http_client'
+            $apiKey: '%blogstudio.api_key%'
+            $baseUrl: '%blogstudio.base_url%'
+
+    blogstudio.cached_client:
+        class: Marphy\BlogStudioBundle\Client\CachedBlogStudioClient
+        arguments:
+            $inner: '@blogstudio.client'
+            $cache: '@cache.app'
+            $ttl: '%blogstudio.cache_ttl%'
+
+    Marphy\BlogStudioBundle\Client\BlogStudioClientInterface:
+        alias: blogstudio.cached_client
+
+    blogstudio.twig_extension:
+        class: Marphy\BlogStudioBundle\Twig\BlogStudioTwigExtension
+        arguments:
+            $client: '@Marphy\BlogStudioBundle\Client\BlogStudioClientInterface'
+            $publicKey: '%blogstudio.public_key%'
+        tags: ['twig.extension']
+
+    blogstudio.test_command:
+        class: Marphy\BlogStudioBundle\Command\TestConnectionCommand
+        arguments:
+            $client: '@Marphy\BlogStudioBundle\Client\BlogStudioClientInterface'
+            $baseUrl: '%blogstudio.base_url%'
+            $apiKey: '%blogstudio.api_key%'
+        tags: ['console.command']
